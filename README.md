@@ -1,4 +1,20 @@
-# Elliptic-curve security calculator
+# Curveslop, an elliptic-curve security calculator
+
+## Preamble
+
+With the recent vagueposting around elliptic curve weaknesses, I started an exploration of how feasible a classical break would be both in terms of raw compute as well as energy costs. 
+
+The NSA deprecation of P-256 while still allowing P-384 (which was reiterated in their recent announcement) plays a large role in why I think this exercise is useful. I recommend looking at reduced security bits specifically in the 65-85 range where a corresponding exponential attack (if it existed) on P-384 and P-521 would prove unlikely through 2045 assuming no quantum speed up. I chose 2045 as the end date as it's 30 years after the NSA announced their deprecation for P-256,
+
+I've included both exponential and polynomial speed ups to demonstrate how large key sizes don't help in the case of P = BQP.
+
+The hardware section allows you to explore known compute (e.g. RTX 5090s) vs. hypothetical ASICs designed purely for key cracking. It also makes a number of broad assumptions around future GPU and ASIC capabilities.
+
+As ChatGPT has noted in multiple places, none of the weak key scenarios included have been demonstrably proven, P-256 and secp256k1 are known to be "safe" as of the time of writing.
+
+Treat this repo with the same due care as you might with your own LLM conversations (hence "slop"); there is a decent chance of glaring errors and or misconceptions embedded in it. This calculator doesn't explore possible quantum attacks. I welcome feedback, corrections and amendments.
+
+## Usage
 
 Open [index.html](index.html) in a browser. No server or libraries are required for the calculator. The methodology links in the app point to this README on GitHub; external links require internet access.
 
